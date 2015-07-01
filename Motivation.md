@@ -38,7 +38,7 @@ A.CallTo(() => Container.Register(A<object>.That.Matches(
    .MustHaveHappened();
 ```
 
-There is indeed often the possibility to state the reason as an additional parameter, which varies on the framework used. However, it is mostly not mandatory, and developers may tend to skip it leading to an inconsistent style. MSpec and xBehave.net are great tools to tackle this problem. However, they have other characteristics, that prevent me from using the.
+There is indeed often the possibility to state the reason as an additional parameter, which varies on the framework used. Unfortunately, it is mostly not mandatory, and developers may tend to skip it leading to an inconsistent style. MSpec and xBehave.net are great tools to tackle this problem. However, they have other characteristics, that prevent me from using the.
 
 ### Assertion Helpers
 
@@ -49,10 +49,10 @@ Assertion helpers encapsulate functionality that is used across all tests in a c
 In order to refer to my initial question about tests being as readable as written documentation: Check yourself. Open up a random test. Examine the movement of your eyes while reading and trying to understand this test. Do they go back and forth in a single line? Do they skip particular regions? I'm sure they do. Using tests as documentation comes with a price, and that's readability. So there is a definite need for better test frameworks with less cognitive requirements, which make us faster in browsing through our documentation.
 
 ## Extensibility
- - NUnit:
-    - Attribute limitation (order of contexts; http://www.nunit.org/index.php?p=culture&r=2.4.8)
-    - Rich extensibility model, but somehow bound to methods (no abstraction of a test with steps that are executed, or meta data)
-    - Independence of inheritance? (http://nunit.org/index.php?p=nunitAddins&r=2.6.4) => prevents to put helpful logic into the base class
+
+Speaking of extensibility as far as I know, only [NUnit](http://www.nunit.org/index.php?p=extensibility&r=2.5) and [xUnit.net](http://www.bricelam.net/2012/04/xunitnet-extensibility.html) are worth talking about. Both of them support to affect the execution of a test through attribute usages. Extension attributes may seem very declarative and readable at first, like the [`CultureAttribute`](http://www.nunit.org/index.php?p=culture&r=2.4.8) or the [`AutoDataAttribute`](http://blog.ploeh.dk/2010/10/08/AutoDataTheorieswithAutoFixture/), but all that glitters is not gold. One of the biggest disadvantages of using attributes, is that they can only be parameterized with constant values. For sure, you can work around this issue by passing the *root* values which are constants again, but it just feels inconvienent not to have full language support there. Another big disadvantage is that attributes do not know nothing about their order. So you cannot simply have two attributes `CreateDatabaseAttribute` and `CreateTableAttribute` applied to the same test method, and expect that the database is created before the tables. Note that this is extremely dangerous for developers, who do not know about the characteristics of the CLR. In the worst case, the test will alternate between *passing* and *failing* without actually changing the code.
+
+Independence of inheritance is obivously a goal of test frameworks like NUnit. I could hardly understand this argument ever since, because developers can save so much effort with a well-designed base class. One of the easiest things a generic base class `Test<T>` could do, is to declare a field of type `T` holding the subject instance. This is for sure not the only good reason for having a test base class, but I'll leave it to your journey through the project to discover more opportunities.
 
 ## Uncertainty for Change
 
