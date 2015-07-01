@@ -18,9 +18,7 @@ Of course, there are alternative naming conventions like [test fixture per metho
 
 ### Logical Assertions
 
-Another problem with conventional test naming, is that it cannot outline all the assertions made. Assertions that was written once, might be hard to decode later and lose their *logical statement*.
-
-Suppose a test `Start_WithFuel` like this:
+Another problem with conventional test naming, is that it cannot outline all the assertions made. Assertions that was written once, might be hard to decode later and lose their *logical statement*. Suppose a test `Start_WithFuel` like this:
 
 ```
 vehicle.Start();
@@ -29,7 +27,7 @@ Assert.That(vehicle.IsRunning, Is.True);
 Assert.That(vehicle.RevCounter, Is.InRange(0, 1000));
 ```
 
-The second assertion actually verifies, that the engine is idling. Even though this can be figured out within a second, there are cases which are not that simple. Especially when using fakes, assertions tend to be long, like in this example:
+The second assertion actually verifies, that the engine is *idling*. Even though this can be figured out within a second, there are cases which are not that simple. Especially when using fakes, assertions tend to be long, like in this example:
 
 ```
 A.CallTo(() => Container.Register(A<object>.That.Matches(
