@@ -58,7 +58,7 @@ After presenting TestFx to [Daniel Marbach](https://github.com/danielmarbach) th
 
 > Why don't you collaborate to existing projects?
 
-As of now, I've finished the major part of TestFx; it has a console runner, ReSharper support, and a so-called extension with an extensible fluent interface. Also, there are many features slumbering in my head, waiting to be realized. I can guarantee, absolutely, that some of these features would have required huge efforts in terms of implementation or persuasiveness (i.e., because of necessary changes), if they were brought to a different test framework; some other features may be even impossible to deliver. I cannot say that I knew this from the beginning, but as the headline states, I was uncertain.
+As of now, I've finished the major part of TestFx; it has a console runner, ReSharper support, and a so-called extension with an extensible fluent interface. Also, there are [many features slumbering in my head](https://github.com/matkoch/TestFx/wiki/Features), waiting to be realized. I can guarantee, absolutely, that some of these features would have required huge efforts in terms of implementation or persuasiveness (i.e., because of necessary changes), if they were brought to a different test framework; some other features may be even impossible to deliver. I cannot say that I knew this from the beginning, but as the headline states, I was uncertain.
 
 ## Strive for Self-Realization
 
