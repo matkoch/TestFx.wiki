@@ -1,4 +1,4 @@
-## Features
+### Implemented
 
 Targeting **boiler-plate code**, automatically ...
 
@@ -27,7 +27,7 @@ Targeting **project itself**:
 - One-click NuGet package push
 - One-click ReSharper Gallery push
 
-## Roadmap
+### Roadmap
 
 **In progress** ...
 
