@@ -1,4 +1,8 @@
-Here is a small variation of the [FizzBuzz problem](https://en.wikipedia.org/wiki/Fizz_buzz) that we might want to test:
+This article describes how to start with TestFx.Specifications and how it [improves readability compared to other frameworks](https://github.com/matkoch/TestFx/wiki/Motivation#readability).
+
+### Subject Type
+
+The subject to test is a small variation of the [FizzBuzz problem](https://en.wikipedia.org/wiki/Fizz_buzz):
 
 ```csharp
 public static class FizzBuzzer
@@ -27,7 +31,7 @@ There are four branches the `FizzBuzzer.Calculate` method could exit. Therefore,
 - If the number is dividable by 5 only, return *Buzz*
 - Else, return the number as string
 
-## Traditional AAA
+### Traditional AAA
 
 Whether you use [NUnit](https://github.com/nunit), [XUnit](https://github.com/xunit/xunit), [MSpec](https://github.com/machine/machine.specifications) or any other TDD/BDD framework, you will end up following the [AAA pattern](http://c2.com/cgi/wiki?ArrangeActAssert). As an example, the test case _Dividable by 3 -> return Fizz_ could look like this:
 
@@ -59,4 +63,4 @@ public class when_calculating_with_number_dividable_by_three
 
 (For completeness, here are the full test suites for [NUnit](https://gist.github.com/matkoch/4bc3634a4be47d309038) and [MSpec](https://gist.github.com/matkoch/91993304a903551de1aa).)
 
-## Breaking traditions
+### Breaking traditions
