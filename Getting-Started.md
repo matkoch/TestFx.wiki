@@ -64,3 +64,10 @@ public class when_calculating_with_number_dividable_by_three
 (For completeness, here are the full test suites for [NUnit](https://gist.github.com/matkoch/4bc3634a4be47d309038) and [MSpec](https://gist.github.com/matkoch/91993304a903551de1aa).)
 
 ### Breaking traditions
+
+| Line | Description | In NUnit                    | In MSpec         |
+|:----:|-------------|-----------------------------|------------------|
+|  1   | Action      | Second third of test method | Because field    |
+|  2   | TestCase    | Test method name            | Test class name  |
+|  3   | Arrangement | First third of test method  | Establish field  |
+|  4   | Assertion   | Last third of test method   | It fields        |
