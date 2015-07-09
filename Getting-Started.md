@@ -5,14 +5,14 @@ public static class FizzBuzzer
 {
   public static string Calculcate (int number)
   {
-    var divisibleByThree = number % 3 == 0;
-    var divisibleByFive = number % 5 == 0;
+    var dividebleByThree = number % 3 == 0;
+    var dividebleByFive = number % 5 == 0;
 
-    if (divisibleByThree && divisibleByFive)
+    if (dividebleByThree && dividebleByFive)
       return "FizzBuzz";
-    if (divisibleByThree)
+    if (dividebleByThree)
       return "Fizz";
-    if (divisibleByFive)
+    if (dividebleByFive)
       return "Buzz";
 
     return number.ToString ();
