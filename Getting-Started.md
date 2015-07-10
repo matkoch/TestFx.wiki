@@ -113,9 +113,9 @@ FizzBuzzerSpecK ()
 ```
 
 
-| Line | Description | In TestFx.Specifications | In NUnit               | In MSpec         |
-|:----:|-------------|--------------------------|------------------------|------------------|
-| #1   | Action      | Specify call             | Second third of method | Because field    |
-| #2   | TestCase    | Case call                | Test method name       | Test class name  |
-| #3   | Arrangement | Given call               | First third of method  | Establish field  |
-| #4   | Assertion   | It call                  | Last third of method   | It fields        |
+| Line | Description | In SpecK     | In NUnit               | In MSpec         |
+|:----:|-------------|--------------|------------------------|------------------|
+| #1   | Action      | Specify call | Second third of method | Because field    |
+| #2   | TestCase    | Case call    | Test method name       | Test class name  |
+| #3   | Arrangement | Given call   | First third of method  | Establish field  |
+| #4   | Assertion   | It call      | Last third of method   | It fields        |
