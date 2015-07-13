@@ -122,7 +122,7 @@ So far, we only talked about what to write into the constructor of the test suit
 [Subject (typeof (FizzBuzzer), "Calculate")]
 public class FizzBuzzerSpecK : SpecK
 {
-  FizzBuzzerSpecK() { /***/ }
+  FizzBuzzerSpecK() { /* test cases */ }
 }
 ```
 
@@ -132,7 +132,7 @@ For a test suite that tests an instance class, we add a generic parameter:
 [Subject (typeof (BankAccount), "Deposit")]
 public class BankAccountSpecK : SpecK<BankAccount>
 {
-  public override BankAccount CreateSubject() { /***/ }
+  public override BankAccount CreateSubject() { /* test cases */ }
 
   BankAccountSpecK() { /***/ }
 }
@@ -142,12 +142,7 @@ As you'll see later, you don't necessarily have to implement the `CreateSubject`
 
 ### About Context
 
-For every arrangement and assertion, you'll have access to the lambda parameter `x` which represents the context. There is quite a lot information contained:
-
-- `Subject` - Subject type instance
-- `Result` - Result of non-void actions
-- `Exception` - Exception caught from action
-- `Duration` - 
+For every arrangement and assertion, you'll have access to a context object holding various data related to the test:
 
 | Property    | Description                                |
 |-------------|--------------------------------------------|
