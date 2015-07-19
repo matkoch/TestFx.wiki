@@ -61,8 +61,6 @@ public class when_calculating_with_number_dividable_by_three
 }
 ```
 
-*For completeness, here are the full test suites for [NUnit](https://gist.github.com/matkoch/4bc3634a4be47d309038) and [MSpec](https://gist.github.com/matkoch/91993304a903551de1aa).*
-
 ## Break the Rules
 
 In SpecK the test would look like this:
@@ -70,7 +68,7 @@ In SpecK the test would look like this:
 ```csharp
 int Number;
 
-FizzBuzzerSpecK() // ctor
+FizzBuzzerSpec() // ctor
 {
   Specify (x => FizzBuzzer.Calculate(Number))
       .Case ("Dividable by 3", _ => _
@@ -94,7 +92,7 @@ At first glance, there is no really benefit; we have all the same constructs, bu
 ```csharp
 int Number;
 
-FizzBuzzerSpecK () // ctor
+FizzBuzzerSpec () // ctor
 {
   Specify (x => FizzBuzzer.Calculate (Number))
       .DefaultCase (_ => _
@@ -112,17 +110,17 @@ FizzBuzzerSpecK () // ctor
 }
 ```
 
-Lets put beside that this looks a little wordy (which can be solved by using a TDSL), and focus on the constructs used. Thanks to the fluent syntax, we are now able to state the action only once and add multiple test cases to it; each consisting of a declarative name and a set of arrangements and assertions.
+Given the complete test suites for [NUnit](https://gist.github.com/matkoch/4bc3634a4be47d309038) and [MSpec](https://gist.github.com/matkoch/91993304a903551de1aa), SpecK produces a total LOC of only 33% compared to its rivals (50% when removing readability blank lines). Thanks to the fluent syntax, we are able to state the action only once and add multiple test cases to it; each consisting of a declarative name and a set of arrangements and assertions.
 
 ### Declaring Class
 
-So far, we only talked about what to write into the constructor of the test suite. There must be of course a special class declaration. Otherwise we wouldn't have our `Specify` entry point. A test suite for a static class is declared as:
+So far, we only talked about what to write into the constructor of the test suite. Of course there must be a special class declaration that provides access to the `Specify` method:
 
 ```csharp
 [Subject (typeof (FizzBuzzer), "Calculate")]
-public class FizzBuzzerSpecK : SpecK
+public class FizzBuzzerSpec : Spec
 {
-  FizzBuzzerSpecK() { /* test cases */ }
+  FizzBuzzerSpec() { /* test cases */ }
 }
 ```
 
@@ -130,19 +128,31 @@ For a test suite that tests an instance class, we add a generic parameter:
 
 ```csharp
 [Subject (typeof (BankAccount), "Deposit")]
-public class BankAccountSpecK : SpecK<BankAccount>
+public class BankAccountSpec : Spec<BankAccount>
 {
-  public override BankAccount CreateSubject() { /* test cases */ }
+  public override BankAccount CreateSubject() { return new BankAccount(initialBalance: 10m); }
 
-  BankAccountSpecK() { /***/ }
+  BankAccountSpec() { /* test cases */ }
 }
 ```
 
-As you'll see later, you don't necessarily have to implement the `CreateSubject` method by yourself.
+You don't necessarily have to implement the `CreateSubject` method by yourself. SpecK is smart enough to create the subject instance on its own if there is enough information:
+
+```csharp
+[Subject (typeof (BankAccount), "Deposit")]
+public class BankAccountSpec : Spec<BankAccount>
+{
+  [Injected] static decimal InitialBalance = 10m;
+
+  BankAccountSpec() { /* test cases */ }
+}
+```
+
+SpecK will match fields marked with the `Injected` attribute to the necessary constructor arguments by name (case-insensitive), which eliminates setup code. This functionality can interleave with other extensions that generate fakes or random data.
 
 ### About Context
 
-For every arrangement and assertion, you'll have access to a context object holding various data related to the test:
+When testing an action with a `Specify` call, all `Given` and `It` calls will automatically have access to various data related to the execution of the action:
 
 | Property    | Description                                |
 |-------------|--------------------------------------------|
@@ -150,3 +160,5 @@ For every arrangement and assertion, you'll have access to a context object hold
 | `Result`    | Result of non-void actions                 |
 | `Exception` | Exception thrown by the action             |
 | `Duration`  | Duration of executing the action           |
+
+Note that there is no additional assignment or catching is required to access `Result` and `Exception`.
