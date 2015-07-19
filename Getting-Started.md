@@ -161,4 +161,4 @@ When testing an action with a `Specify` call, all `Given` and `It` calls will au
 | `Exception` | Exception thrown by the action             |
 | `Duration`  | Duration of executing the action           |
 
-Note that there is no additional assignment or catching is required to access `Result` and `Exception`.
+Note that there is no additional assignment or catching required to access `Result` and `Exception`.
