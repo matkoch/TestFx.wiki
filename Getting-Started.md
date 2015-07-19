@@ -1,4 +1,4 @@
-This article describes how to start with TestFx.Specifications and how it [improves readability compared to other frameworks](https://github.com/matkoch/TestFx/wiki/Motivation#readability).
+This article describes how you get started with TestFx.SpecK.
 
 ## Subject Type
 
