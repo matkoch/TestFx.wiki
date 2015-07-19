@@ -132,11 +132,17 @@ public class BankAccountSpec : Spec<BankAccount>
 {
   public override BankAccount CreateSubject() { return new BankAccount(initialBalance: 10m); }
 
-  BankAccountSpec() { /* test cases */ }
+  decimal Amount;
+
+  BankAccountSpec()
+  {
+    Specify(x => x.Deposit(Amount))
+      // ...
+  }
 }
 ```
 
-You don't necessarily have to implement the `CreateSubject` method by yourself. SpecK is smart enough to create the subject instance on its own if there is enough information:
+Access to the subject in the `Specify` call is provided through the lambda parameter. You don't necessarily have to implement the `CreateSubject` method by yourself. SpecK is smart enough to create the subject instance on its own if there is enough information:
 
 ```csharp
 [Subject (typeof (BankAccount), "Deposit")]
@@ -161,4 +167,4 @@ When testing an action with a `Specify` call, all `Given` and `It` calls will au
 | `Exception` | Exception thrown by the action             |
 | `Duration`  | Duration of executing the action           |
 
-Note that there is no additional assignment or catching required to access `Result` and `Exception`.
+Note that no additional assignment or catching is required to access `Result` and `Exception`.
