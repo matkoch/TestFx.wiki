@@ -1,8 +1,8 @@
 This article introduces TestFx.SpecK by:
 
-1. [Describing a subject type to test](#subjecttype)
-1. [Indicating traditional approaches](#traditionalaaa)
-1. [Motivating the new SpecK syntax](#speckinnaction)
+1. [Describing a subject type to test](#subject-type)
+1. [Indicating traditional approaches](#traditional-aaa)
+1. [Motivating the new SpecK syntax](#speck-in-naction)
 
 ## Subject Type
 
