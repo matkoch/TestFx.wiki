@@ -1,5 +1,5 @@
 - [[Motivation]]
 - [[TestFx]]
   - [[Introduction]]
-  - [[BaseClass]]
-  - [[TestContext]]
+  - [[Base Class]]
+  - [[Test Context]]
