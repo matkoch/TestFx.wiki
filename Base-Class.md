@@ -1,5 +1,3 @@
-## Declaring Class
-
 So far, we only talked about what to write into the constructor of the test suite. Of course there must be a special class declaration that provides access to the `Specify` method:
 
 ```csharp
