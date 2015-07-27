@@ -1,5 +1,5 @@
 - [[Motivation]]
-- [[TestFx]]
+- [[SpecK]]
   - [[Introduction]]
   - [[Base Class]]
   - [[Test Context]]
