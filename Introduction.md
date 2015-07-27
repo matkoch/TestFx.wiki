@@ -1,4 +1,8 @@
-This article describes how you get started with TestFx.SpecK.
+This article introduces TestFx.SpecK by:
+
+1. [Describing a subject type to test](#subjecttype)
+1. [Indicating traditional approaches](#traditionalaaa)
+1. [Motivating the new SpecK syntax](#speckinnaction)
 
 ## Subject Type
 
@@ -61,7 +65,7 @@ public class when_calculating_with_number_dividable_by_three
 }
 ```
 
-## Break the Rules
+## SpecK in Action
 
 In SpecK the test would look like this:
 
