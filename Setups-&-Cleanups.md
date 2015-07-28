@@ -28,7 +28,7 @@ public class MySpec : Spec
 }
 ```
 
-Note that assembly setups are *not* executed if they are not imported by any test suite. It is likely to create a base class, if many test suites depend on an assembly setup.
+Note that assembly setups are *only* executed if they are imported by at least one test suite. It is likely to create a base class, if many test suites depend on the same assembly setup.
 
 ## Suite Setup
 
