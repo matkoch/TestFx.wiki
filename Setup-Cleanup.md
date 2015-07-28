@@ -21,7 +21,6 @@ public class DatabaseAssemblySetup : IAssemblySetup
 Because the outcome of assembly setups is crucial, SpecK injects them into test suites:
 
 ```csharp
-[Subject (typeof(Dummy), "ToString")]
 public class MySpec : Spec
 {
   [AssemblySetup] DatabaseAssemblySetup;
@@ -32,3 +31,17 @@ Note that assembly setups are *not* executed if they are not imported by any tes
 
 ## Suite-Level
 
+On suite-level you can use `SetupOnce` to execute the code only *once* for all test cases:
+
+```csharp
+public class MySpec : Spec
+{
+  MySpec()
+  {
+    Setup (setup: CreateDatabase, cleanup: DropDatabase);
+    Setup (setup: CreateTables, cleanup: DropTables);
+  }
+}
+```
+
+Setup and cleanup delegates are always specified as a tuple and are executed in nested fashion, e.g., the order of the example would be `CreateDatabase, CreateTables, <Test>, DropTables, DropDatabase`. Note that the execution engine will only execute the cleanups, if their related setup was executed successfully. For example, if `CreateTable` fails, the execution will be `CreateDatabase, CreateTable, DropDatabase`.
