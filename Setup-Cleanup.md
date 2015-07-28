@@ -91,4 +91,4 @@ public class MySpec : Spec
 }
 ```
 
-There are many more overloads which can also be extended as in `GivenUsingCulture ("en-US")`. As mentioned before, the execution engine will skip cleanups if their related setups were not successful.
+As mentioned before, the execution engine will skip cleanups if their related setups were not successful. Usage can also be extended into much cleaner calls like `GivenUsingCulture ("en-US")`.
