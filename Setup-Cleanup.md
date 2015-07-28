@@ -1,10 +1,11 @@
-Like other frameworks, SpecK allows to specify setup and cleanup code on various levels:
+SpecK offers various options to specify setup and cleanup code:
 
-- [Per Assembly](#assembly-level)
-- [Per Suite](#suite-level)
-- Per Case
+- [Assembly Setup](#assembly-setup)
+- [Suite Setup](#suite-setup)
+- [Global Case Setup](#global-case-setup)
+- [Local Case Setup](#local-case-setup)
 
-## Assembly-Level
+## Assembly Setup
 
 By inheriting from `IAssemblySetup` you can create setup/cleanup logic that is executed *once* for all test suites in an assembly (similar to NUnits setup fixture):
 
@@ -29,7 +30,7 @@ public class MySpec : Spec
 
 Note that assembly setups are *not* executed if they are not imported by any test suite. It is likely to create a base class, if many test suites depend on an assembly setup.
 
-## Suite-Level
+## Suite Setup
 
 On suite-level you can use `SetupOnce` to execute the code only *once* for all test cases:
 
@@ -38,10 +39,56 @@ public class MySpec : Spec
 {
   MySpec()
   {
-    Setup (setup: CreateDatabase, cleanup: DropDatabase);
-    Setup (setup: CreateTables, cleanup: DropTables);
+    SetupOnce (setup: CreateDatabase, cleanup: DropDatabase);
+    SetupOnce (setup: CreateTables, cleanup: DropTables);
   }
 }
 ```
 
-Setup and cleanup delegates are always specified as a tuple and are executed in nested fashion, e.g., the order of the example would be `CreateDatabase, CreateTables, <Test>, DropTables, DropDatabase`. Note that the execution engine will only execute the cleanups, if their related setup was executed successfully. For example, if `CreateTable` fails, the execution will be `CreateDatabase, CreateTable, DropDatabase`.
+Setup and cleanup delegates are always specified as a tuple and are executed in nested fashion, e.g., the order of the example would be `CreateDatabase, CreateTables, <Tests>, DropTables, DropDatabase`. Note that the execution engine will only execute the cleanups, if their related setup was executed successfully. For example, if `CreateTable` fails, the execution will be `CreateDatabase, CreateTable, DropDatabase`.
+
+## Global Case Setup
+
+With `Setup` you can declare setup and cleanup code that is execute for *each* case:
+
+```csharp
+public class MySpec : Spec<DomainType>
+{
+  MySpec()
+  {
+    Setup (SetupSubjectInstance, CleanupSubjectInstance);
+  }
+
+  void SetupSubjectInstance(ITestContext<DomainType> context) { }
+  void CleanupSubjectInstance(ITestContext<DomainType> context) { }
+}
+```
+
+Note that if you use the [automated subject creation] facilities, you will be able to access the subject instance from within the setup and cleanup methods.
+
+## Local Case Setup
+
+For individual setups and cleanups, you can use the various `GivenUsing` overloads:
+
+```csharp
+public class MySpec : Spec
+{
+  MySpec()
+  {
+    Specify (x => Foo.Bar())
+        .DefaultCase (_ => _
+             .GivenUsing (new CultureContext ("en-US"))
+             .Given ("custom arrangement", x => { })
+             .GivenUsing (setup: SetupStuff, cleanup: CleanupStuff))
+             .It ("assertion", x => { }));
+  }
+
+  public class CultureContext : IDisposable
+  {
+    public CultureContext (string culture) { /* save old and set new culture */ }
+    public void Dispose() { /* restore old culture */ }
+  }
+}
+```
+
+As before, the execution engine will skip cleanups if their related setups were not successful.
