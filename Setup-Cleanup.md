@@ -1,12 +1,12 @@
 Like other frameworks, SpecK allows to specify setup and cleanup code on various levels:
 
-- [Per Assembly](#assembly)
+- [Per Assembly](#assembly-level)
 - [Per Suite](#suite-level)
 - Per Case
 
-## Assembly-Level Setup
+## Assembly-Level
 
-By inheriting from `IAssemblySetup` you can create setup/cleanup logic that is executed *once* for all test suites in an assembly:
+By inheriting from `IAssemblySetup` you can create setup/cleanup logic that is executed *once* for all test suites in an assembly (similar to NUnits setup fixture):
 
 ```csharp
 public class DatabaseAssemblySetup : IAssemblySetup
@@ -29,3 +29,6 @@ public class MySpec : Spec
 ```
 
 Note that assembly setups are *not* executed if they are not imported by any test suite. It is likely to create a base class, if many test suites depend on an assembly setup.
+
+## Suite-Level
+
