@@ -1,7 +1,7 @@
 A brief list of features supported by SpecK:
 
 - [Method-oriented test organization](Introduction#speck-in-action)
-- Naming of arrangements (optional) and assertions
+- [Naming of arrangements (optional) and assertions](Introduction#speck-in-action)
 - Extensible test-specific language (TSL)
 - [Setups/Cleanups for assembly, test suites, and test cases](setups-&-cleanups)
 - Automated creation of subject instance
