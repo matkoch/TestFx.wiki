@@ -1,6 +1,6 @@
 Like other frameworks, SpecK allows to specify setup and cleanup code on various levels:
 
-- [Per Assembly](assembly-level-setup)
+- [Per Assembly](#assembly-level-setup)
 - Per Test Suite
 - Per Test Case
 
