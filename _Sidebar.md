@@ -3,4 +3,4 @@
   - [[Introduction]]
   - [[Base Class]]
   - [[Test Context]]
-  - [[Setup & Cleanup]]
+  - [[Setup and Cleanup]]
