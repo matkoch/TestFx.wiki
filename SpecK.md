@@ -12,4 +12,4 @@ A brief list of features supported by SpecK:
 - Parameterized tests through sequence or permutation definition
 - Parameterized contexts/behaviors (collection of arrangements/assertions)
 
-For examples of these features check out the [integration tests](https://github.com/matkoch/TestFx/tree/master/src/TestFx.SpecK.IntegrationTests).
+The [integration test project](https://github.com/matkoch/TestFx/tree/master/src/TestFx.SpecK.IntegrationTests) gives a comprehensive overview of all current features.
