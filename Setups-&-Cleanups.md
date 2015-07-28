@@ -24,7 +24,7 @@ Because the outcome of assembly setups is crucial, SpecK injects them into test 
 ```csharp
 public class MySpec : Spec
 {
-  [AssemblySetup] DatabaseAssemblySetup;
+  [AssemblySetup] DatabaseAssemblySetup DatabaseAssemblySetup ;
 }
 ```
 
