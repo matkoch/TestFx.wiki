@@ -5,7 +5,6 @@ Like other frameworks, SpecK allows to specify setup and cleanup code on various
 - Per Case
 
 ## Assembly-Level Setup
-## Assembly-Level Setup
 
 By inheriting from `IAssemblySetup` you can create setup/cleanup logic that is executed *once* for all test suites in an assembly:
 
