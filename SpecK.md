@@ -3,6 +3,7 @@ A brief list of features supported by SpecK:
 - Method-oriented test organization
 - Naming of arrangements (optional) and assertions
 - Extensible test-specific language (TSL)
+- [Setups/Cleanups for assembly, test suites, and test cases](setups-&-cleanups)
 - Automated creation of subject instance
 - Automated retention of results and exceptions (of tested method)
 - Automated isolation (reset of instance fields per test)
@@ -10,6 +11,5 @@ A brief list of features supported by SpecK:
 - Automated test data generation through attributes (Farada)
 - Parameterized tests through sequence or permutation definition
 - Parameterized contexts/behaviors (collection of arrangements/assertions)
-- Setups/Cleanups on assembly, test suite, test class level
 
 For examples of these features check out the [integration tests](https://github.com/matkoch/TestFx/tree/master/src/TestFx.SpecK.IntegrationTests).
