@@ -1,6 +1,5 @@
 - [[Motivation]]
 - [[SpecK]]
   - [[Introduction]]
-  - [[Base Class]]
-  - [[Test Context]]
+  - [[Subject Creation]]
   - [[Setups & Cleanups]]
