@@ -32,7 +32,7 @@ public class BankAccountSpec : Spec<BankAccount>
 }
 ```
 
-Arguments must match case-insensitive by name and have the appropriate type. Note that fields must be either static (see [ResetInstanceFields extension]()) or initialized using another extension (e.g., [FakeItEasy]() or [Farada]() extension).
+Arguments must match by type and by case-insensitive name. Note that fields must be either static (see [ResetInstanceFields extension]()) or initialized using another extension (e.g., [FakeItEasy]() or [Farada]() extension).
 
 This option supports using the subject instance in [global case setups](setups-&-cleanups#global-case-setup)
 
