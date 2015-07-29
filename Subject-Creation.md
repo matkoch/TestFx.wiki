@@ -34,7 +34,7 @@ public class BankAccountSpec : Spec<BankAccount>
 
 Arguments must match by type and name (case-insensitive). Note that fields must be either static (see [ResetInstanceFields extension]()) or initialized using another extension (e.g., [FakeItEasy]() or [Farada]() extension).
 
-This option supports using the subject instance in [global case setups](setups-&-cleanups#global-case-setup)
+This creation supports using the subject instance in [global case setups](setups-&-cleanups#global-case-setup)
 
 ## Overload
 
@@ -53,7 +53,7 @@ public class BankAccountSpec : Spec<BankAccount>
 }
 ```
 
-This option supports using the subject instance in [global case setups](setups-&-cleanups#global-case-setup)
+This creation supports using the subject instance in [global case setups](setups-&-cleanups#global-case-setup)
 
 ## Enqueuing
 
