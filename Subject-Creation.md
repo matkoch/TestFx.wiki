@@ -1,8 +1,8 @@
-In order to enable subject creation features, test classes must inherit from `Spec<T>` specifying `T` as the subject type. Supported options are:
+In order to enable subject creation features, test classes must inherit from `Spec<T>` specifying `T` as the subject types. Only then, subject instances can be created using:
 
 - [Reflection](#reflection)
 - [Overload](#overload)
-- [Enqueued](#enqueued)
+- [Enqueuing](#enqueuing)
 
 For all further explanations we will use the `BankAccount` class as reference:
 
@@ -55,7 +55,7 @@ public class BankAccountSpec : Spec<BankAccount>
 
 This option supports using the subject instance in [global case setups](setups-&-cleanups#global-case-setup)
 
-## Enqueued
+## Enqueuing
 
 For special purposes when the subject must be created individually for a test case, the `GivenSubject` method can be used:
 
