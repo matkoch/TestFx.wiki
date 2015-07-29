@@ -45,7 +45,7 @@ public class MySpec : Spec
 }
 ```
 
-Setup and cleanup delegates are always specified as a tuple and are executed in nested fashion, e.g., the order of the example would be `CreateDatabase, CreateTables, <Tests>, DropTables, DropDatabase`. Note that the execution engine will only execute the cleanups, if their related setup was executed successfully. For example, if `CreateTable` fails, the execution will be `CreateDatabase, CreateTable, DropDatabase`.
+Setup and cleanup delegates are always specified as a tuple and are executed in nested fashion, e.g., the order of the example would be `CreateDatabase, CreateTables, <Test1>, ..., <TestN>, DropTables, DropDatabase`. Note that the execution engine will only execute the cleanups, if their related setup was executed successfully. For example, if `CreateTable` fails, the execution will be `CreateDatabase, CreateTable, DropDatabase`.
 
 ## Global Case Setup
 
