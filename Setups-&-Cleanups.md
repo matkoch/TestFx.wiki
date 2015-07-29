@@ -59,12 +59,14 @@ public class MySpec : Spec<DomainType>
     Setup (SetupSubjectInstance, CleanupSubjectInstance);
   }
 
-  void SetupSubjectInstance(ITestContext<DomainType> context) { }
-  void CleanupSubjectInstance(ITestContext<DomainType> context) { }
+  void SetupSubject(ITestContext<DomainType> context) { }
+  void CleanupSubject(ITestContext<DomainType> context) { }
 }
 ```
 
-Note that if you use the [automated subject creation] facilities, you will be able to access the subject instance from within the setup and cleanup methods.
+In this case, the execution will be `SetupSubject, <Test1>, CleanupSubject, SetupSubject, <Test2>, CleanupSubject` and so on.
+
+Note that if you use the [automated subject creation]() facilities, you will be able to access the subject instance from within the setup and cleanup methods.
 
 ## Local Case Setup
 
