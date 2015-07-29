@@ -1,4 +1,4 @@
-To avoid polluting the action with result assignments or try-catch clauses, SpecK automatically saves information about the outcome of tested methods in the test context:
+To avoid polluting the action with result assignments, try-catch clauses or stopwatch calls, SpecK automatically saves information about the outcome of tested methods in the test context:
 
 ```csharp
 // Result
