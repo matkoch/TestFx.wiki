@@ -1,6 +1,7 @@
 - [[Motivation]]
 - [[SpecK]]
   - [[Introduction]]
+  - [[Outcome Retention]]
   - [[Subject Creation]]
   - [[Setups & Cleanups]]
   - [[Variables]]
