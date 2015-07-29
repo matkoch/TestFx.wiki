@@ -99,7 +99,7 @@ class FizzBuzzerSpec : Spec
 {
   int Number;
 
-  FizzBuzzerSpec () // ctor
+  FizzBuzzerSpec ()
   {
     Specify (x => FizzBuzzer.Calculate (Number))
         .DefaultCase (_ => _
