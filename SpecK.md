@@ -4,7 +4,7 @@ A brief list of features supported by SpecK:
 - [Naming of arrangements (optional) and assertions](Introduction#speck-in-action)
 - Extensible test-specific language (TSL)
 - [Setups/Cleanups for assembly, test suites, and test cases](setups-&-cleanups)
-- Automated creation of subject instance
+- [Automated creation of subject instance](subject-creation)
 - Automated retention of results and exceptions (of tested method)
 - Automated isolation (reset of instance fields per test)
 - Automated fake creation through attributes (FakeItEasy)
