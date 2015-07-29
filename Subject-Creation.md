@@ -1,10 +1,8 @@
-In order to enable subject creation features, test classes must inherit from `Spec<T>` specifying `T` as the subject type.
-
-Only then SpecK offers various options to create the subject instance for a test:
+In order to enable subject creation features, test classes must inherit from `Spec<T>` specifying `T` as the subject type. Supported options are:
 
 - [Reflection](#reflection)
 - [Overload](#overload)
-- Enqueued
+- [Enqueued](#enqueued)
 
 For all further explanations we will use the `BankAccount` class as reference:
 
@@ -12,6 +10,8 @@ For all further explanations we will use the `BankAccount` class as reference:
 public class BankAccount
 {
   public BankAccount (decimal initialBalance) { /* initialization */ }
+
+  public void Deposit (decimal amount) { }
 }
 ```
 
@@ -24,7 +24,11 @@ public class BankAccountSpec : Spec<BankAccount>
 {
   [Injected] static decimal InitialBalance = 10m;
 
-  BankAccountSpec() { /* test cases */ }
+  BankAccountSpec ()
+  {
+    Specify (x => x.Deposit(Amount))
+        // ...
+  }
 }
 ```
 
@@ -41,8 +45,33 @@ public class BankAccountSpec : Spec<BankAccount>
 {
   public override BankAccount CreateSubject() { return new BankAccount(initialBalance: 10m); }
 
-  BankAccountSpec() { /* test cases */ }
+  BankAccountSpec ()
+  {
+    Specify (x => x.Deposit(Amount))
+        // ...
+  }
 }
 ```
+
 This option supports using the subject instance in [global case setups](setups-&-cleanups#global-case-setup)
 
+## Enqueued
+
+For special purposes when the subject must be created individually for a test case, the `GivenSubject` method can be used:
+
+```csharp
+public class BankAccountSpec : Spec<BankAccount>
+{
+  BankAccountSpec()
+  {
+    Specify (x => x.Deposit(Amount))
+        .DefaultCase (_ => _
+             .Given ("first arrangement", x => { })
+             .GivenSubject ("with special initial balance", x => new BankAccount (1337m))
+             .Given ("third arrangement", x => { })
+             // ...
+  }
+}
+```
+
+Note that the subject creation will be enqueued between the other arrangements. The execution in the example would be `first arrangement, subject creation, third arrangement`.
