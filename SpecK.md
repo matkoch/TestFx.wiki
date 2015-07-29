@@ -5,7 +5,7 @@ A brief list of features supported by SpecK:
 - Extensible test-specific language (TSL)
 - [Setups/Cleanups for assembly, test suites, and test cases](setups-&-cleanups)
 - [Automated creation of subject instance](subject-creation)
-- Automated retention of the outcome of tested methods
+- [Automated retention of the outcome of tested methods](outcome-retention)
 - Automated isolation (reset of instance fields per test)
 - Automated fake creation through attributes (FakeItEasy)
 - Automated test data generation through attributes (Farada)
