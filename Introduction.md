@@ -94,23 +94,27 @@ As you see, the test is written as a single statement consisting of fluent calls
 At first glance, there is no obvious benefit; we have all the same constructs, but in a different order, which might cause additional cognitive effort. But how does it look like if we complete the test suite with all outstanding test cases?
 
 ```csharp
-int Number;
-
-FizzBuzzerSpec () // ctor
+[Subject (typeof (FizzBuzzer), "Calculate")]
+class FizzBuzzerSpec : Spec
 {
-  Specify (x => FizzBuzzer.Calculate (Number))
-      .DefaultCase (_ => _
-          .Given ("Number is 1", x => Number = 1)
-          .It ("returns Number", x => x.Result.Should().Be("1")))
-      .Case ("Dividable by 3", _ => _
-          .Given ("Number is 3", x => Number = 3)
-          .It ("returns Fizz", x => x.Result.Should().Be("Fizz"))
-      .Case ("Dividable by 5", _ => _
-          .Given ("Number is 5", x => Number = 5)
-          .It ("returns Buzz", x => x.Result.Should().Be("Buzz"))
-      .Case ("Dividable by 3 and 5", _ => _
-          .Given ("Number is 15", x => Number = 15)
-          .It ("returns FizzBuzz", x => x.Result.Should().Be("FizzBuzz"));
+  int Number;
+
+  FizzBuzzerSpec () // ctor
+  {
+    Specify (x => FizzBuzzer.Calculate (Number))
+        .DefaultCase (_ => _
+            .Given ("Number is 1", x => Number = 1)
+            .It ("returns Number", x => x.Result.Should().Be("1")))
+        .Case ("Dividable by 3", _ => _
+            .Given ("Number is 3", x => Number = 3)
+            .It ("returns Fizz", x => x.Result.Should().Be("Fizz"))
+        .Case ("Dividable by 5", _ => _
+            .Given ("Number is 5", x => Number = 5)
+            .It ("returns Buzz", x => x.Result.Should().Be("Buzz"))
+        .Case ("Dividable by 3 and 5", _ => _
+            .Given ("Number is 15", x => Number = 15)
+            .It ("returns FizzBuzz", x => x.Result.Should().Be("FizzBuzz"));
+  }
 }
 ```
 
