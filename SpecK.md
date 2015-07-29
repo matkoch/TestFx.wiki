@@ -1,4 +1,4 @@
-A brief list of features supported by SpecK:
+A brief list of features available in SpecK:
 
 - [Method-oriented test organization](Introduction#speck-in-action)
 - [Naming of arrangements (optional) and assertions](Introduction#speck-in-action)
