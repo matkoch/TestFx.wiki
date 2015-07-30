@@ -4,6 +4,8 @@ In order to enable subject creation features, test classes must inherit from `Sp
 - [Overload](#overload-based-subject-creation)
 - [Enqueuing](#enqueued-subject-creation)
 
+No matter which feature is used, subject creation will be listed as `<Create_Subject>` in the test overview.
+
 For all further explanations we will use the `BankAccount` class as reference:
 
 ```csharp
