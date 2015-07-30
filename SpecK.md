@@ -3,7 +3,7 @@ A brief list of features available in SpecK:
 - [Method-oriented test organization](Introduction#speck-in-action)
 - [Naming of arrangements (optional) and assertions](Introduction#speck-in-action)
 - [Automated retention of the outcome of tested methods](outcome-retention)
-- Automated isolation (reset of instance fields per test)
+- [Automated isolation (reset of instance fields per test)](isolation)
 - [Automated creation of subject instance](subject-creation)
 - Automated fake creation and setup through attributes (FakeItEasy)
 - Automated test data generation through attributes (Farada)
