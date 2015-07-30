@@ -66,7 +66,7 @@ public class MySpec : Spec<DomainType>
 
 In this case, the execution will be `SetupSubject, <Test1>, CleanupSubject`, then `SetupSubject, <Test2>, CleanupSubject` and so on.
 
-Note that if you use the [automated subject creation]() facilities, you will be able to access the subject instance from within the setup and cleanup methods.
+Note that if you use the [automated subject creation](subject-creation) facilities, you will be able to access the subject instance from within the setup and cleanup methods.
 
 ## Local Case Setup
 
