@@ -5,3 +5,4 @@
   - [[Subject Creation]]
   - [[Setups & Cleanups]]
   - [[Variables]]
+  - [[Isolation]]
