@@ -5,7 +5,7 @@ A brief list of features available in SpecK:
 - [Automated retention of the outcome of tested methods](outcome-retention)
 - Automated isolation (reset of instance fields per test)
 - [Automated creation of subject instance](subject-creation)
-- Automated fake creation through attributes (FakeItEasy)
+- Automated fake creation and setup through attributes (FakeItEasy)
 - Automated test data generation through attributes (Farada)
 - [Setups/Cleanups for assembly, test suites, and test cases](setups-&-cleanups)
 - Parameterized tests through sequence or permutation definition
