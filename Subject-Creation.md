@@ -1,8 +1,8 @@
 In order to enable subject creation features, test classes must inherit from `Spec<T>` specifying `T` as the subject types. Only then, subject instances can be created using:
 
-- [Reflection](#reflection)
-- [Overload](#overload)
-- [Enqueuing](#enqueuing)
+- [Reflection](#reflection-based-subject-creation)
+- [Overload](#overload-based-subject-creation)
+- [Enqueuing](#enqueued-subject-creation)
 
 For all further explanations we will use the `BankAccount` class as reference:
 
@@ -15,7 +15,7 @@ public class BankAccount
 }
 ```
 
-## Reflection
+## Reflection-based Subject Creation
 
 Given the fact that the subject type declares a single public constructor, SpecK will use all fields marked with `Injected` to fulfill the argument list, and create the instance as first arrangement for each test:
 
@@ -36,7 +36,7 @@ Arguments must match by type and name (case-insensitive). Note that fields must 
 
 This creation supports using the subject instance in [global case setups](setups-&-cleanups#global-case-setup)
 
-## Overload
+## Overload-based Subject Creation
 
 If the reflection-based creation does not fit, it's probably the best way to override the `CreateSubject` method:
 
@@ -55,7 +55,7 @@ public class BankAccountSpec : Spec<BankAccount>
 
 This creation supports using the subject instance in [global case setups](setups-&-cleanups#global-case-setup)
 
-## Enqueuing
+## Enqueued Subject Creation
 
 For special purposes when the subject must be created individually for a test case, the `GivenSubject` method can be used:
 
