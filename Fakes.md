@@ -5,4 +5,4 @@ When testing components or units in isolation, it is a common prerequisite to cr
 [Faked, ReturnedFrom ("ServiceProvider")] object Service;
 ```
 
-The `Faked` attribute initializes the fields with `A.Fake<T>()`, whereas the `ReturnedFrom` attribute will setup the `ServiceProvider` with `A.CallTo(ServiceProvider).WithReturnType<T>().Returns(Service)`.
+When using the `Faked` attribute, fields will be initialized with `A.Fake<T>()`. By adding the `ReturnedFrom` attribute the `ServiceProvider` will be setup with `A.CallTo(ServiceProvider).WithReturnType<T>().Returns(Service)`.
