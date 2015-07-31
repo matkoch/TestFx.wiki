@@ -1,4 +1,4 @@
-Although SpecK only creates one instance per test suites, it provides instance-per-case behavior. Whereas static fields can be used to share state between tests, all instance fields are automatically reset to their default before each test:
+Although SpecK only creates one instance per test suites, it provides instance-per-case behavior when enablilng the `ResetInstanceFieldsTestExtension`. Whereas static fields can be used to share state between tests, all instance fields are automatically reset to their default before each test:
 
 ```csharp
 object Argument;
