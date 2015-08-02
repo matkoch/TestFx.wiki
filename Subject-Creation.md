@@ -45,7 +45,10 @@ If the reflection-based creation does not fit, it's probably the best way to ove
 ```csharp
 public class BankAccountSpec : Spec<BankAccount>
 {
-  public override BankAccount CreateSubject() { return new BankAccount(initialBalance: 10m); }
+  public override BankAccount CreateSubject()
+  { 
+    return new BankAccount(initialBalance: 10m);
+  }
 
   BankAccountSpec ()
   {
@@ -69,7 +72,7 @@ public class BankAccountSpec : Spec<BankAccount>
     Specify (x => x.Deposit(Amount))
         .DefaultCase (_ => _
              .Given ("first arrangement", x => { })
-             .GivenSubject ("with special initial balance", x => new BankAccount (1337m))
+             .GivenSubject ("with special balance", x => new BankAccount (1337m))
              .Given ("third arrangement", x => { })
              // ...
   }
