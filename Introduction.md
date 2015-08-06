@@ -118,4 +118,4 @@ class FizzBuzzerSpec : Spec
 }
 ```
 
-Compared to the complete test suites for [NUnit](https://gist.github.com/matkoch/4bc3634a4be47d309038) and [MSpec](https://gist.github.com/matkoch/91993304a903551de1aa), SpecK reduces the total lines of code by 66% when having blank lines for AAA separation (40% when removing blank lines). Thanks to the fluent syntax, we are able to state the action only once and add multiple test cases to it; each consisting of a declarative name and a set of arrangements and assertions.
+This example shows the method-oriented approach of SpecK. The action is only stated once and is followed by multiple test cases; each test case consisting of a declarative name and a set of arrangements and assertions. Compared to the complete test suites for [NUnit](https://gist.github.com/matkoch/4bc3634a4be47d309038) and [MSpec](https://gist.github.com/matkoch/91993304a903551de1aa), SpecK reduces the total lines of code by 66% when having blank lines for AAA separation (40% when removing blank lines).
