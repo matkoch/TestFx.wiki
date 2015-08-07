@@ -21,6 +21,8 @@ Since `Setup1` and `Setup2` are on the same level, they will be executed in nest
 
 ## Lazy Bootstrap
 
+*Use `IAssemblySetup` and `AssemblySetupAttribute` for versions before 0.3.0.*
+
 By inheriting from `ILazyBootstrap` you can create setup/cleanup logic that is executed *once* for all test suites in an assembly that require the bootstrap:
 
 ```csharp
