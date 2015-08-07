@@ -1,34 +1,44 @@
-SpecK offers various options to specify setup and cleanup code:
+SpecK offers various levels to specify setup and cleanup code:
 
-- [Assembly Setup](#assembly-setup)
-- [Suite Setup](#suite-setup)
-- [Global Case Setup](#global-case-setup)
-- [Local Case Setup](#local-case-setup)
+- [Lazy Bootstraps](#lazy-bootstrap)
+- [Suite Setups](#suite-setup)
+- [Global Case Setups](#global-case-setup)
+- [Local Case Setups](#local-case-setup)
 
-## Assembly Setup
+Since setups and cleanups represent a unit, SpecK guarantees meaningful execution of them in case of exceptions. A typical setup scenario could look like this:
 
-By inheriting from `IAssemblySetup` you can create setup/cleanup logic that is executed *once* for all test suites in an assembly (similar to NUnits setup fixture):
+- `Bootstrap.Setup`
+  - `SuiteSetup1.Setup`
+  - `SuiteSetup2.Setup`
+    - `CaseSetup.Setup`
+    - `<Test>`
+    - `CaseSetup.Cleanup`
+  - `SuiteSetup2.Cleanup`
+  - `SuiteSetup1.Cleanup`
+- `DatabaseBootstrap.Cleanup`
+
+Since `Setup1` and `Setup2` are on the same level, they will be executed in nested order. If `Setup2` throws an exception for some reason, the execution will immediately continue with the execution of the cleanup of `Setup1`; so the cleanup of `Setup2` is skipped.
+
+## Lazy Bootstrap
+
+By inheriting from `ILazyBootstrap` you can create setup/cleanup logic that is executed *once* for all test suites in an assembly that require the bootstrap:
 
 ```csharp
-public class DatabaseAssemblySetup : IAssemblySetup
+public class DatabaseBootstrap : ILazyBootstrap
 {
   DbContext Context;
 
   public void Setup () { /* create connection */ }
   public void Cleanup () { /* close connection */ }
 }
-```
 
-Because the outcome of assembly setups is crucial, SpecK injects them into test suites:
-
-```csharp
 public class MySpec : Spec
 {
-  [AssemblySetup] DatabaseAssemblySetup DatabaseAssemblySetup;
+  [Bootstrap] DatabaseBootstrap DatabaseBootstrap;
 }
 ```
 
-Note that assembly setups are *only* executed if they are imported by at least one test suite. It is likely to create a base class, if many test suites depend on the same assembly setup.
+Because the outcome of assembly setups is crucial, SpecK injects them into test suites. Note that assembly setups are *only* executed if they are imported by at least one test suite. It is advisable to create a base class, if many test suites depend on the same bootstrap.
 
 ## Suite Setup
 
@@ -45,7 +55,7 @@ public class MySpec : Spec
 }
 ```
 
-Setup and cleanup delegates are always specified as a tuple and are executed in nested fashion, e.g., the order of the example would be `CreateDatabase, CreateTables, <Test1>, ..., <TestN>, DropTables, DropDatabase`. Note that the execution engine will only execute the cleanups, if their related setup was executed successfully. For example, if `CreateTable` fails, the execution will be `CreateDatabase, CreateTable, DropDatabase`.
+The execution is defined as `CreateDatabase, CreateTables, <Tests>, DropTables, DropDatabase`
 
 ## Global Case Setup
 
