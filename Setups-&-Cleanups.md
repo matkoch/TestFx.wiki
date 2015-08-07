@@ -11,7 +11,7 @@ Since setups and cleanups represent a unit, SpecK guarantees meaningful executio
   - `SuiteSetup1.Setup`
   - `SuiteSetup2.Setup`
     - `CaseSetup.Setup`
-    - `<Test>`
+    - `<Tests>`
     - `CaseSetup.Cleanup`
   - `SuiteSetup2.Cleanup`
   - `SuiteSetup1.Cleanup`
