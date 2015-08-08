@@ -1,4 +1,4 @@
-When testing components or units in isolation, it is a common prerequisite to create and setup fakes. When using  [TestFx.FakeItEasy](https://www.nuget.org/packages/TestFx.FakeItEasy/) and its `FakeItEasyTestExtension` you can declaratively dispatch this task to SpecK:
+When testing components or units in isolation, it is a common prerequisite to create and setup fakes. After [enabling](Test-Extensions#Enabling) the `FakeItEasyTestExtension` (available in [TestFx.FakeItEasy](https://www.nuget.org/packages/TestFx.FakeItEasy/)) you can declaratively dispatch this task to SpecK:
 
 ```csharpx
 [Faked] IServiceProvider ServiceProvider;
