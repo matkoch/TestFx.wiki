@@ -62,4 +62,4 @@ As of now, I've finished the major part of TestFx; it has a console runner, ReSh
 
 ## Strive for Self-Realization
 
-When we were moving away from NUnit in our team, we evaluated various alternatives, and noticed that there are plenty having really good ideas and intents. Unfortunately, most of them missed to offer native runner support, i.e., not relying on NUnit or xUnit.net. I have seen this as a challenge. I intended to be more durable, and pursue my own ideas (often in collaboration with [other developers](https://github.com/matkoch/TestFx#acknowledgments)). My demand wasn't to look super fancy from within the community. Primarily, I wanted to help myself with a better test framework.
+When we were moving away from NUnit in our team, we evaluated various alternatives, and noticed that there are plenty having really good ideas and intents. Unfortunately, most of them missed to offer native runner support, i.e., not relying on NUnit or xUnit.net. I have seen this as a challenge. I intended to be more durable, and pursue my own ideas (often in collaboration with [other developers](https://github.com/matkoch/TestFx#acknowledgments)).
