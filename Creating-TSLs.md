@@ -30,7 +30,7 @@ Basically, this method only passes through all the generic arguments and calls t
 
 The following sections will briefly explain different show cases where TSLs come in handy:
 
-1. [Ordered Assertions](Creating-TSLs#Ordered-Assertions)
+1. [Ordered Assertions](Creating-TSLs#ordered-assertions)
 
 ### Ordered Assertions
 
