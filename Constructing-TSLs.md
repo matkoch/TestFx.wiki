@@ -26,7 +26,7 @@ The following sections will briefly explain different show cases where TSLs come
 
 ### Ordered Assertions
 
-The following extension introduces a convenient way to use [FakeItEasy's ordered assertions](https://github.com/FakeItEasy/FakeItEasy/wiki/Ordered-assertions) without necessity of creating a `FakeScope` and using the `using` construct:
+The following extension introduces a convenient way to use [FakeItEasy's ordered assertions](https://github.com/FakeItEasy/FakeItEasy/wiki/Ordered-assertions) without the necessity of creating a `FakeScope` and wrapping the action and assertions into a `using` clause:
 
 ```csharp
 public static IAssert<TSubject, TResult, TVars, TSequence> ItCallsInOrder<TSubject, TResult, TVars, TSequence> (
@@ -35,22 +35,22 @@ public static IAssert<TSubject, TResult, TVars, TSequence> ItCallsInOrder<TSubje
     Assertion<TSubject, TResult, TVars, TSequence> orderedAssertion)
 {
   var controller = assert.GetTestController();
-  controller.Wrap<Act>(
-      (x, inner) =>
+  controller.Replace<Act>(
+      (x, originalAction) =>
       {
-        var scope = Fake.CreateScope();
-        x[Key] = scope;
-        using (scope)
+        var fakeScope = Fake.CreateScope();
+        x[Key] = fakeScope;
+        using (fakeScope)
         {
-          inner();
+          originalAction();
         }
       });
   controller.AddAssertion(
       "calls in order " + text,
       x =>
       {
-        var scope = (IFakeScope) x[Key];
-        using (scope.OrderedAssertions())
+        var fakeScope = (IFakeScope) x[Key];
+        using (fakeScope.OrderedAssertions())
         {
           orderedAssertion(x);
         }
@@ -58,3 +58,7 @@ public static IAssert<TSubject, TResult, TVars, TSequence> ItCallsInOrder<TSubje
   return assert;
 }
 ```
+
+In the `controller.Replace` statement, the original action declared in the `Specify` call, will be overwritten. Thus, the extension is required to call the `originalAction` at appropriate time by itself. The `fakeScope` is created and stored in the test context.
+
+The second call to `controller.AddAssertion` is adding the actual assertion. The `fakeScope` is retrieved from the test context, and the action containing the actual assertions (i.e., `A.CallTo` calls) is executed with a `using` block.
