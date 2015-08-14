@@ -24,7 +24,7 @@ public static IArrangeOrAssert<TSubject, TResult, TVars, TSequence> Given<TSubje
 }
 ```
 
-Basically, this method only passes through all the generic arguments and calls the `Given` method with a common description, but it is a very good introduction into the topic of TSLs in SpecK.
+Basically, this method only passes through all the generic arguments and calls the `Given` method with a common description, but it is a very good example to get familiar with TSLs in SpecK.
 
 ## Show cases
 
