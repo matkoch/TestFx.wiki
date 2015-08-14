@@ -1,4 +1,4 @@
-> A *Test-Specific Language* (TSL) (named after [domain-specific languages](http://martinfowler.com/bliki/DomainSpecificLanguage.html)) is a language particular for testing a certain subject type and/or result type. It is worth defining that term, because there is currently no other framework which allows to define a DSL for testing purpose, that is integrated in the host language and yet so clean and readable as DSLs should be.
+> A *Test-Specific Language* (TSL) (named after [domain-specific languages](http://martinfowler.com/bliki/DomainSpecificLanguage.html)) is a language particular for testing a certain subject type and/or result type. It is worth defining that term, because there is currently no other framework which allows to define a DSL for testing purpose, that is so seamlessly integrated into the host language and yet so readable and accurate as DSLs should be.
 
 ## Introduction
 
