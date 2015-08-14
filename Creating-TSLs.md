@@ -30,6 +30,8 @@ Basically, this method only passes through all the generic arguments and calls t
 
 The following sections will briefly explain different show cases where TSLs come in handy:
 
+1. [Ordered Assertions](Creating-TSLs#Ordered-Assertions)
+
 ### Ordered Assertions
 
 The following extension introduces a convenient way to use [FakeItEasy's ordered assertions](https://github.com/FakeItEasy/FakeItEasy/wiki/Ordered-assertions) without the necessity of creating a `FakeScope` and wrapping the action and assertions into a `using` clause:
