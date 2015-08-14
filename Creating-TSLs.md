@@ -1,11 +1,15 @@
 SpecK is very context sensitive. For instance, ever `Given` and `It` call knows about 4 different types, that are specific to a certain test case:
 
-| Generic Type   | Introduced through              |
-|----------------|---------------------------------|
-| `TSubject`     | Generic argument of `Spec<>`    |
-| `TResult`      | Result of `Specify` call        |
-| `TVars`        | Result of `GivenVars` call      |
-| `TSequence`    | Result of `GivenSequences` call |
+| Generic Parameter   | Introduced through              |
+|---------------------|---------------------------------|
+| `TSubject`          | Generic argument of `Spec<>`    |
+| `TResult`           | Result of `Specify` call        |
+| `TVars`             | Result of `GivenVars` call      |
+| `TSequence`         | Result of `GivenSequences` call |
+
+Whenever a generic parameter is not known, like when `Specify` doesn't declare a `Func<T>`, they are substituted with the `Dummy` type.
+
+## Simple Example
 
 SpecK itself extends its own language. For instance, `Given` basically requires a description as first parameter. Since sometimes it is just the repetition of the case description, it also declares the following method:
 
