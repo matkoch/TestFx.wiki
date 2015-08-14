@@ -61,4 +61,4 @@ public static IAssert<TSubject, TResult, TVars, TSequence> ItCallsInOrder<TSubje
 
 In the `controller.Replace` statement, the original action declared in the `Specify` call is overwritten. Thus, the extension is required to call the `originalAction` at appropriate time by itself. The `fakeScope` is created and stored in the test context.
 
-The second call to `controller.AddAssertion` is adding the actual assertion. The `fakeScope` is retrieved from the test context, and the action containing the actual assertions (i.e., `A.CallTo` calls) is executed with a `using` block.
+In the second statement and call to `controller.AddAssertion` the fake assertion is added. The `fakeScope` is retrieved from the test context, and the action containing the actual assertions (i.e., `A.CallTo` calls) is executed within a `using` block.
