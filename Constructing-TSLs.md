@@ -26,7 +26,7 @@ The following sections will briefly explain different show cases where TSLs come
 
 ### Ordered Assertions
 
-The following extension makes use of [FakeItEasy's ordered assertions](https://github.com/FakeItEasy/FakeItEasy/wiki/Ordered-assertions) feature but eliminates the necessity of creating all the required objects by yourself:
+The following extension introduces a convenient way to use [FakeItEasy's ordered assertions](https://github.com/FakeItEasy/FakeItEasy/wiki/Ordered-assertions) without necessity of creating a `FakeScope` and using the `using` construct:
 
 ```csharp
 public static IAssert<TSubject, TResult, TVars, TSequence> ItCallsInOrder<TSubject, TResult, TVars, TSequence> (
@@ -34,7 +34,7 @@ public static IAssert<TSubject, TResult, TVars, TSequence> ItCallsInOrder<TSubje
     string text,
     Assertion<TSubject, TResult, TVars, TSequence> orderedAssertion)
 {
-  var controller = assert.Get<ITestController<TSubject, TResult, TVars, TSequence>>();
+  var controller = assert.GetTestController();
   controller.Wrap<Act>(
       (x, inner) =>
       {
