@@ -1,3 +1,5 @@
+> The term *Test-Specific Language* (TSL) (named after [domain-specific languages](http://martinfowler.com/bliki/DomainSpecificLanguage.html)) is a language particular for testing a certain subject type and/or result type. It is worth defining that term, because there is currently no other framework allows to define a DSL, which is yet so close and integrated into the development and testing process.
+
 SpecK is very context sensitive. For instance, ever `Given` and `It` call knows about 4 different types, that are specific to a certain test case:
 
 | Generic Parameter   | Introduced through              |
@@ -11,7 +13,7 @@ Whenever a generic parameter is not known, like when `Specify` doesn't declare a
 
 ## Simple Example
 
-SpecK itself extends its own language. For instance, `Given` basically requires a description as first parameter. Since sometimes it is just the repetition of the case description, it also declares the following method:
+SpecK itself extends its own language. For instance, `Given` normally requires a description as first parameter, but sometimes it is just the repetition of the case description:
 
 ```csharp
 public static IArrangeOrAssert<TSubject, TResult, TVars, TSequence> Given<TSubject, TResult, TVars, TSequence> (
@@ -22,7 +24,7 @@ public static IArrangeOrAssert<TSubject, TResult, TVars, TSequence> Given<TSubje
 }
 ```
 
-Basically, this method only passes through all the generic arguments, but it is a very good introduction into the whole topic of TSLs.
+Basically, this method only passes through all the generic arguments and calls the `Given` method with a common description, but it is a very good introduction into the topic of TSLs in SpecK.
 
 ## Show cases
 
