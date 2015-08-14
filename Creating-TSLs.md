@@ -1,5 +1,7 @@
 > The term *Test-Specific Language* (TSL) (named after [domain-specific languages](http://martinfowler.com/bliki/DomainSpecificLanguage.html)) is a language particular for testing a certain subject type and/or result type. It is worth defining that term, because there is currently no other framework allows to define a DSL, which is yet so close and integrated into the development and testing process.
 
+## Introduction
+
 SpecK is very context sensitive. For instance, ever `Given` and `It` call knows about 4 different types, that are specific to a certain test case:
 
 | Generic Parameter   | Introduced through              |
@@ -10,8 +12,6 @@ SpecK is very context sensitive. For instance, ever `Given` and `It` call knows 
 | `TSequence`         | Result of `GivenSequences` call |
 
 Whenever a generic parameter is not known, like when `Specify` doesn't declare a `Func<T>`, they are substituted with the `Dummy` type.
-
-## Simple Example
 
 SpecK itself extends its own language. For instance, `Given` normally requires a description as first parameter, but sometimes it is just the repetition of the case description:
 
