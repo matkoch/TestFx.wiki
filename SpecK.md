@@ -10,6 +10,6 @@ A brief list of features available in SpecK:
 - [Setups/Cleanups for assembly, test suites, and test cases](setups-&-cleanups)
 - Parameterized tests through sequence or permutation definition
 - Parameterized contexts/behaviors (collection of arrangements/assertions)
-- Extensible test-specific language (TSL)
+- [Extensible test-specific language (TSL)](Creating-TSLs)
 
 The [integration test project](https://github.com/matkoch/TestFx/tree/master/src/TestFx.SpecK.IntegrationTests) gives a comprehensive overview of all current features.
