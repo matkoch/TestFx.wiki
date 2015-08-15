@@ -2,7 +2,7 @@
 
 ## Introduction
 
-SpecK is very context sensitive. For instance, ever `Given` and `It` call knows about 4 different types, that are specific to a certain test case:
+SpecK is very context sensitive. For instance, every `Given` and `It` call knows about 4 different types, that are specific to a certain test case:
 
 | Generic Parameter   | Introduced through              |
 |---------------------|---------------------------------|
@@ -11,9 +11,9 @@ SpecK is very context sensitive. For instance, ever `Given` and `It` call knows 
 | `TVars`             | Result of `GivenVars` call      |
 | `TSequence`         | Result of `GivenSequences` call |
 
-Whenever a generic parameter is not known, like when `Specify` doesn't declare a `Func<T>`, they are substituted with the `Dummy` type.
+Whenever a generic parameter is not known (e.g., when `Specify` doesn't declare a `Func<T>`) they are substituted with the `Dummy` type.
 
-SpecK itself extends its own language. For instance, `Given` normally requires a description as first parameter, but sometimes it is just the repetition of the case description:
+SpecK itself extends its own language. For instance, `Given` normally requires a description as first parameter, but sometimes it is just a repetition of the case description:
 
 ```csharp
 public static IArrangeOrAssert<TSubject, TResult, TVars, TSequence> Given<TSubject, TResult, TVars, TSequence> (
