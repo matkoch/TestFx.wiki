@@ -28,7 +28,7 @@ Basically, this method only passes through all the generic arguments and calls t
 
 ## Show cases
 
-The following show cases will explain various ways for customization through TSLs:
+Here are some show cases that make clear the power of TSLs:
 
 1. [Ordered Assertions](Creating-TSLs#ordered-assertions)
 
