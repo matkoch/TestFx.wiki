@@ -46,7 +46,7 @@ Specify (x => x.DoSomething ())
         }));
 ```
 
-Now if `SecondDisposable` was called before `FirstDisposable`, FakeItEasy will throw an exception as usual.
+Now if `SecondDisposable` happens to be called before `FirstDisposable`, FakeItEasy will throw an exception as usual.
 
 The implementation is given like this:
 
