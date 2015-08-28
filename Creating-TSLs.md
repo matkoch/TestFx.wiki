@@ -1,4 +1,4 @@
-> A *Test-Specific Language* (short TSL; named after [domain-specific languages](http://martinfowler.com/bliki/DomainSpecificLanguage.html)) is a language particular for testing a certain subject type and/or result type. It is worth defining that term, because there is currently no other framework which allows to define a DSL for testing purpose, that is so seamlessly integrated into the host language and yet so readable and accurate as DSLs should be.
+> A *test-specific language* (short TSL; named after [domain-specific languages](http://martinfowler.com/bliki/DomainSpecificLanguage.html)) is a language particular for testing a certain subject type and/or result type. It is worth defining that term, because there is currently no other framework which allows to define a DSL for testing purpose, that is so seamlessly integrated into the host language and yet so readable and accurate as DSLs should be.
 
 ## Introduction
 
@@ -28,7 +28,7 @@ Basically, this method only passes through all the generic arguments and calls t
 
 ## Show cases
 
-The following sections will briefly explain different show cases where TSLs come in handy:
+The following show cases will explain various ways for customization through TSLs:
 
 1. [Ordered Assertions](Creating-TSLs#ordered-assertions)
 
