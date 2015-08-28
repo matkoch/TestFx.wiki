@@ -37,6 +37,20 @@ Here are some show cases that make clear the power of TSLs:
 The following extension introduces a convenient way to use [FakeItEasy's ordered assertions](https://github.com/FakeItEasy/FakeItEasy/wiki/Ordered-assertions) without the necessity of creating a `FakeScope` and wrapping the action and assertions into a `using` clause:
 
 ```csharp
+Specify (x => x.DoSomething ())
+    .DefaultCase (_ => _
+        .ItCallsInOrder ("first and second disposable", x =>
+        {
+          A.CallTo (() => FirstDisposable.Dispose ()).MustHaveHappened ();
+          A.CallTo (() => SecondDisposable.Dispose ()).MustHaveHappened ();
+        }));
+```
+
+Now if `SecondDisposable` was called before `FirstDisposable`, FakeItEasy will throw an exception as usual.
+
+The implementation is given like this:
+
+```csharp
 public static IAssert<TSubject, TResult, TVars, TSequence> ItCallsInOrder<TSubject, TResult, TVars, TSequence> (
     this IAssert<TSubject, TResult, TVars, TSequence> assert,
     string text,
