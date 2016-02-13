@@ -12,4 +12,4 @@ A brief list of features available in SpecK:
 - Parameterized contexts/behaviors (collection of arrangements/assertions)
 - [Extensible test-specific language (TSL)](Creating-TSLs)
 
-The [integration test project](https://github.com/matkoch/TestFx/tree/master/src/TestFx.SpecK.IntegrationTests) gives a comprehensive overview of all current features.
+The [integration test project](https://github.com/matkoch/TestFx/tree/master/src/TestFx.SpecK.Tests) gives a comprehensive overview of all current features.
