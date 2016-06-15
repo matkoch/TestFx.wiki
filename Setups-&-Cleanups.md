@@ -26,7 +26,7 @@ Since `Setup1` and `Setup2` are on the same level, they will be executed in nest
 By inheriting from `ILazyBootstrap` you can create setup/cleanup logic that is executed *once* for all test suites in an assembly that require the bootstrap:
 
 ```csharp
-public class DatabaseBootstrap : ILazyBootstrap
+public class DatabaseAssemblySetup : IAssemblySetup
 {
   DbContext Context;
 
@@ -36,7 +36,7 @@ public class DatabaseBootstrap : ILazyBootstrap
 
 public class MySpec : Spec
 {
-  [Bootstrap] DatabaseBootstrap DatabaseBootstrap;
+  [AssemblySetup] DatabaseAssemblySetup DatabaseAssemblySetup;
 }
 ```
 
