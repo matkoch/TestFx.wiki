@@ -1,6 +1,6 @@
 SpecK offers various levels to specify setup and cleanup code:
 
-- [Lazy Bootstraps](#lazy-bootstrap)
+- [Lazy AssemblySetups](#lazy-assemblysetup)
 - [Suite Setups](#suite-setup)
 - [Global Case Setups](#global-case-setup)
 - [Local Case Setups](#local-case-setup)
@@ -19,7 +19,7 @@ Since setups and cleanups represent a unit, SpecK guarantees meaningful executio
 
 Since `Setup1` and `Setup2` are on the same level, they will be executed in nested order. If `Setup2` throws an exception for some reason, the execution will immediately continue with the execution of the cleanup of `Setup1`; so the cleanup of `Setup2` is skipped.
 
-## Lazy Bootstrap
+## Lazy AssemblySetup
 
 By inheriting from `IAssemblySetup` you can create setup/cleanup logic that is executed *once* for all test suites in an assembly that require the setup:
 
